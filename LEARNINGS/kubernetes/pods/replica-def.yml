@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ReplicationController
+metadata: 
+  name: my-app-rep-controller
+  labels: 
+    app: myapplicationRC
+    type: frontend-app
+  
+spec:
+  template:
+    metadata: 
+      name: my-pod
+      labels:
+        app: my-application
+        type: frontend
+
+    spec:
+      containers:
+      - name: myapp-container
+        image: nginx
+  replicas: 6

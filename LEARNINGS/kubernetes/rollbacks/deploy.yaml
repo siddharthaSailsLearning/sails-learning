@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: mydep
+  name: mydep
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: mydep
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: mydep
+    spec:
+      containers:
+      - image: nginx:12536545ramni
+        name: nginx
+        resources: {}
+status: {}
+
+# kubectl create -f deploy.yaml
+
+# kubectl rollout status deployment/mydep
+
+# kubectl rollout history deployment/mydep
+
+# kubectl delete deployment mydep
+
+# ----------------------------------
+
+# kubectl create -f deploy.yaml --record
+
+#  kubectl rollout status deployment/mydep
+
+#  kubectl rollout history deployment/mydep
+
+# modify versiion in image
+
+# kubectl apply -f deploy.yaml
+
+#kubectl rollout status deployment/mydep
+
+#  kubectl describe deployment
+
+#  kubectl rollout history deployment/mydep
+
+# kubectl rollout undo deployment/mydep
+
+# kubectl rollout history deployment/mydep
+

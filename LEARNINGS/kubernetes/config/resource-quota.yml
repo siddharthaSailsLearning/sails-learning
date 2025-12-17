@@ -1,0 +1,58 @@
+# apiVersion: v1
+# kind: ResourceQuota
+# metadata:
+#   name: compute-resource-quota
+#   namespace: dev
+
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: comprehensive-namespace-quota
+  namespace: example-namespace # Make sure this namespace exists
+spec:
+  hard:
+    # --- Compute Resources ---
+    # Total CPU requests (guaranteed minimum) allowed in the namespace (4 cores)
+    requests.cpu: "4" 
+    # Total Memory requests (guaranteed minimum) allowed (8 GiB)
+    requests.memory: "8Gi"
+    # Total CPU limits (maximum usage) allowed (8 cores)
+    limits.cpu: "8"
+    # Total Memory limits (maximum usage) allowed (16 GiB)
+    limits.memory: "16Gi"
+    
+    # --- Object Counts ---
+    # Maximum number of non-terminal pods in the namespace
+    pods: "30"
+    # Maximum number of services
+    services: "15"
+    # Maximum number of LoadBalancer services
+    services.loadbalancers: "2"
+    # Maximum number of ConfigMaps
+    configmaps: "20"
+    # Maximum number of Secrets
+    secrets: "10"
+    # Maximum number of Persistent Volume Claims (PVCs)
+    persistentvolumeclaims: "10"
+
+    # --- Storage Resources ---
+    # Total storage requests allowed across all PVCs
+    requests.storage: "100Gi"
+    # Total storage requests for a specific StorageClass, e.g., "gold"
+    gold.storageclass.storage.k8s.io/requests.storage: "50Gi"
+
+    # --- Ephemeral Storage ---
+    # Total ephemeral storage requests allowed (20 GiB)
+    requests.ephemeral-storage: "20Gi"
+    # Total ephemeral storage limits allowed (40 GiB)
+    limits.ephemeral-storage: "40Gi"
+
+  # --- Scopes (Optional) ---
+  # This quota will apply only to Pods with the specified PriorityClass
+  scopeSelector:
+    matchExpressions:
+      - scopeName: PriorityClass
+        operator: In
+        values:
+          - business-critical
+          # Add other high-priority classes as needed

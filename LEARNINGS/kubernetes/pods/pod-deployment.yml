@@ -1,0 +1,20 @@
+apiVersion: v1
+
+kind: Pod
+
+metadata: 
+  name: my-pod
+  labels:
+    app: my-application
+    type: frontend
+
+spec:
+  containers:
+    - name: myapp-container
+      image: nginx
+    
+    - name: myapp-cache-container
+      image: redis
+
+    - name: myapp-db-container
+      image: mysql

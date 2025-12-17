@@ -1,0 +1,53 @@
+services:
+  db1:
+    image: siddhussoft136/assignments:db
+    container_name: webapp_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: appdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - my_Nodejs_nginx_mysql_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uappuser", "-papppass"]
+      interval: 10s
+      retries: 5
+ 
+  backend1:
+    image: siddhussoft136/assignments:backend
+    container_name: backend1
+    environment:
+      DB_HOST: db1
+      DB_PORT: 3306
+      DB_USER: appuser
+      DB_PASSWORD: apppass
+      DB_NAME: appdb
+    networks:
+      - my_Nodejs_nginx_mysql_network
+    depends_on:
+      db1:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+ 
+  frontend1:
+    image: siddhussoft136/assignments:frontend
+    container_name: webapp_frontend
+    depends_on:
+      - backend1
+    ports:
+      - "8080:80"
+    networks:
+      - my_Nodejs_nginx_mysql_network
+ 
+volumes:
+  mysql-data:
+ 
+networks:
+  my_Nodejs_nginx_mysql_network:
+    driver: bridge

@@ -1,0 +1,4 @@
+name: "myplugin"
+description: "First plugin i n helm"
+usage: "helm myplugin"
+command: "echo the plugin $HELM_PLUGIN_NAME is under $HELM_PLUGIN_DIR"

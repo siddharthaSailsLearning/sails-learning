@@ -1,0 +1,22 @@
+NAME: demodb
+LAST DEPLOYED: Fri Oct  3 05:01:23 2025
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+CloudNativePG operator should be installed in namespace "default".
+You can now create a PostgreSQL cluster with 3 nodes as follows:
+
+cat <<EOF | kubectl apply -f -
+# Example of PostgreSQL cluster
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: cluster-example
+
+spec:
+  instances: 3
+  storage:
+    size: 1Gi
+EOF

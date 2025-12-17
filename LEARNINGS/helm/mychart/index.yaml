@@ -1,0 +1,18 @@
+apiVersion: v1
+entries:
+  ns-demo:
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2025-10-06T08:45:56.245949295Z"
+    dependencies:
+    - name: nginx
+      repository: https://charts.bitnami.com/bitnami
+      version: 13.2.22
+    description: A Helm chart for Kubernetes
+    digest: 36ea19cdebe5395b9c451771e3db590010b82e8c4e4d93fa0d12bc76f48f3777
+    name: ns-demo
+    type: application
+    urls:
+    - ns-demo-0.1.0.tgz
+    version: 0.1.0
+generated: "2025-10-06T08:45:56.231887144Z"

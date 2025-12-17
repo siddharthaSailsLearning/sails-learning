@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: math-pod
+  name: math-pod
+spec:
+  containers:
+  - name: math-pod
+    image: ubuntu
+    command: ['expr', '3', '+', '6']
+  restartPolicy: Never
+status: {}
+

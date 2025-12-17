@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  creationTimestamp: "2025-09-30T06:12:25Z"
+  generation: 1
+  name: network-policy
+  namespace: default
+  resourceVersion: "6648"
+  uid: 2c7bc939-ea90-442d-a25a-b9d941ebe5df
+spec:
+  podSelector:
+    matchLabels: 
+    run: secure-pod
+  policyTypes:
+  - Ingress
+  ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            name: webapp-color
+      ports:
+        - protocol: TCP
+          port: 80

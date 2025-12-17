@@ -1,0 +1,6 @@
+dependencies:
+- name: nginx
+  repository: https://charts.bitnami.com/bitnami
+  version: 13.2.22
+digest: sha256:96b4c551fb138bdf8559baa6efc820b0cc9c5581f9f526a65ea6217a7026b8c6
+generated: "2025-10-06T05:31:27.645285309Z"

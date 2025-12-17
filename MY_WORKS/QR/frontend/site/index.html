@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QR Code Generator</title>
+<style>
+/* Simple centered, modern UI */
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f6f8ff,#ffffff);padding:20px}
+.card{width:720px;max-width:95%;background:white;border-radius:12px;box-shadow:0 8px 30px rgba(30,36,50,0.08);padding:28px;}
+h1{margin:0 0 12px;font-size:20px}
+label{display:block;margin-bottom:8px;color:#333;font-weight:600}
+textarea{width:100%;height:160px;padding:12px;border-radius:8px;border:1px solid #e6e9f0;font-size:14px;resize:vertical;font-family:monospace}
+.controls{display:flex;gap:12px;align-items:center;margin-top:12px}
+button{padding:10px 16px;border-radius:10px;border:none;background:#4f46e5;color:white;font-weight:600;cursor:pointer}
+button:disabled{opacity:0.6;cursor:not-allowed}
+.qr-area{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint{color:#6b7280;font-size:13px}
+pre.output{white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:8px;border:1px dashed #e6e9f0;width:100%;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<h1>QR Code Generator</h1>
+<label for="text">Enter text (preserves spaces, tabs, newlines exactly):</label>
+<textarea id="text" placeholder="Type or paste any text here..." spellcheck="false"></textarea>
+<div class="controls">
+<button id="generate">Generate QR</button>
+<div class="hint">Scan the generated QR — the scanned text will exactly match the input (including line breaks and whitespace).</div>
+</div>
+
+
+<div class="qr-area" id="qr-area" style="display:none">
+<div><img id="qr-image" alt="QR code" /></div>
+<div class="hint">Right-click the image to save. You can also scan directly from the screen.</div>
+<h3 style="margin-top:10px">Raw text preview</h3>
+<pre class="output" id="raw-preview"></pre>
+</div>
+</div>
+</div>
+
+
+<script src="/app.js"></script>
+</body>
+</html>

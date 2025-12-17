@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+backend:
+build: ./backend
+container_name: qr-backend
+restart: unless-stopped
+networks:
+- qrnet
+frontend:
+build: ./frontend
+container_name: qr-frontend
+ports:
+- "8080:80" # access via http://localhost:8080
+depends_on:
+- backend
+networks:
+- qrnet
+
+
+networks:
+qrnet:
+driver: bridge

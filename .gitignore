@@ -1,0 +1,16 @@
+# Ignore nested git repositories completely
+Assignment/fullstack-project/
+Deployments/
+DevOps/
+Fullstack_Project/
+Infra_Sourcecode/
+LEARNINGS/GIT_WORK/
+LEARNINGS/Jenkins/demo-pjkt/
+LEARNINGS/Terraform/GCP-TF/
+
+# Optional noise
+**/.terraform/
+**/node_modules/
+**/jenkins_home/
+**/db_data/
+**/.env
